@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* COSMOPOLITAN GROUP - Design System
+ * Colores corporativos definidos según branding
+ * Todos los colores en HSL
+ */
+
+@layer base {
+  :root {
+    /* Colores principales corporativos */
+    --background: 214 33% 97%; /* #F7F9FC */
+    --foreground: 209 56% 10%; /* #0B1D2A */
+
+    --card: 0 0% 100%;
+    --card-foreground: 209 56% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 209 56% 10%;
+
+    /* Azul corporativo principal #0B2D5C */
+    --primary: 214 79% 20%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Celeste acento #2FB7FF */
+    --accent: 200 100% 59%;
+    --accent-foreground: 0 0% 100%;
+
+    --secondary: 214 33% 95%;
+    --secondary-foreground: 214 79% 20%;
+
+    --muted: 214 33% 95%;
+    --muted-foreground: 209 20% 40%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 31% 91%;
+    --input: 214 31% 91%;
+    --ring: 200 100% 59%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar (no utilizado pero mantenido) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 209 56% 10%;
+    --sidebar-primary: 214 79% 20%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 100% 59%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 214 31% 91%;
+    --sidebar-ring: 200 100% 59%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-primary;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl;
+  }
+}
+
+/* Componentes personalizados */
+@layer components {
+  /* Botón principal WhatsApp */
+  .btn-whatsapp {
+    @apply inline-flex items-center gap-2 bg-accent text-accent-foreground 
+           px-6 py-3 rounded-lg font-semibold text-base
+           transition-all duration-200 ease-in-out
+           hover:bg-primary hover:shadow-lg
+           focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2;
+  }
+
+  /* Botón secundario */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-primary text-primary-foreground 
+           px-6 py-3 rounded-lg font-semibold text-base
+           transition-all duration-200 ease-in-out
+           hover:bg-accent hover:shadow-lg
+           focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+
+  /* Botón outline */
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-primary text-primary
+           px-6 py-3 rounded-lg font-semibold text-base bg-transparent
+           transition-all duration-200 ease-in-out
+           hover:bg-primary hover:text-primary-foreground hover:shadow-lg
+           focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+
+  /* Card de servicio */
+  .service-card {
+    @apply bg-card rounded-xl overflow-hidden shadow-md
+           transition-all duration-300 ease-in-out
+           hover:shadow-xl hover:-translate-y-1;
+  }
+
+  /* Card de proceso/paso */
+  .process-card {
+    @apply bg-card p-6 rounded-xl border border-border
+           transition-all duration-300 ease-in-out
+           hover:border-accent hover:shadow-md;
+  }
+
+  /* Contenedor de sección */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Espaciado de secciones */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* Icono circular */
+  .icon-circle {
+    @apply w-14 h-14 rounded-full bg-accent/10 flex items-center justify-center
+           text-accent;
+  }
+
+  /* Link de navegación */
+  .nav-link {
+    @apply text-foreground font-medium transition-colors duration-200
+           hover:text-accent relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-200;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .nav-link.active {
+    @apply text-accent;
+  }
+
+  .nav-link.active::after {
+    @apply w-full;
+  }
+}
